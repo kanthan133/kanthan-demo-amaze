@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEasy - Online Shopping</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f3f6;
+}
+
+header {
+    background: #131921;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+.search {
+    display: flex;
+    flex: 1;
+    max-width: 450px;
+}
+
+.search input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    outline: none;
+}
+
+.search button {
+    padding: 12px 18px;
+    background: #ffcc00;
+    border: none;
+    cursor: pointer;
+}
+
+.cart {
+    font-size: 18px;
+    cursor: pointer;
+}
+
+nav {
+    background: #232f3e;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #0072ff, #00c6ff);
+    color: white;
+    text-align: center;
+    padding: 65px 15px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.hero button {
+    padding: 13px 30px;
+    background: #ffcc00;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container {
+    padding: 35px 5%;
+}
+
+.container h2 {
+    margin-bottom: 25px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px #00000010;
+}
+
+.product img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.product h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #008000;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.product button {
+    background: #ffcc00;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.product button:hover {
+    background: #f0b800;
+}
+
+#cart-section {
+    background: white;
+    padding: 25px;
+    margin-top: 35px;
+    border-radius: 10px;
+}
+
+#cart-items {
+    margin: 15px 0;
+}
+
+.cart-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.remove {
+    color: red;
+    cursor: pointer;
+    border: none;
+    background: none;
+    margin-left: 10px;
+}
+
+footer {
+    background: #131921;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+
+    .search {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ShopEasy</div>
+
+    <div class="search">
+        <input type="text" id="searchInput"
+        placeholder="Search products...">
+        <button onclick="searchProducts()">Search</button>
+    </div>
+
+    <div class="cart" onclick="showCart()">
+        🛒 Cart (<span id="cart-count">0</span>)
+    </div>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#cart-section">My Cart</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+    <h1>Welcome to ShopEasy!</h1>
+    <p>Discover amazing products at amazing prices.</p>
+    <button onclick="document.getElementById('products').scrollIntoView()">
+        Shop Now
+    </button>
+</section>
+
+<section class="container" id="products">
+    <h2>Our Products 🛍️</h2>
+
+    <div class="products" id="product-list">
+
+        <div class="product" data-name="Smartphone">
+            <img src="https://placehold.co/300x200?text=Smartphone" alt="Smartphone">
+            <h3>Smartphone</h3>
+            <p class="price">₹14,999</p>
+            <button onclick="addToCart('Smartphone',14999)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-name="Headphones">
+            <img src="https://placehold.co/300x200?text=Headphones" alt="Headphones">
+            <h3>Headphones</h3>
+            <p class="price">₹1,499</p>
+            <button onclick="addToCart('Headphones',1499)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-name="Shoes">
+            <img src="https://placehold.co/300x200?text=Shoes" alt="Shoes">
+            <h3>Sports Shoes</h3>
+            <p class="price">₹2,499</p>
+            <button onclick="addToCart('Sports Shoes',2499)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-name="Watch">
+            <img src="https://placehold.co/300x200?text=Watch" alt="Watch">
+            <h3>Smart Watch</h3>
+            <p class="price">₹3,999</p>
+            <button onclick="addToCart('Smart Watch',3999)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-name="Laptop">
+            <img src="https://placehold.co/300x200?text=Laptop" alt="Laptop">
+            <h3>Laptop</h3>
+            <p class="price">₹45,999</p>
+            <button onclick="addToCart('Laptop',45999)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-name="T Shirt">
+            <img src="https://placehold.co/300x200?text=T-Shirt" alt="T-Shirt">
+            <h3>T-Shirt</h3>
+            <p class="price">₹599</p>
+            <button onclick="addToCart('T-Shirt',599)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="container" id="cart-section">
+    <h2>🛒 My Shopping Cart</h2>
+    <div id="cart-items">Your cart is empty.</div>
+    <h3>Total: ₹<span id="total">0</span></h3>
+    <br>
+    <button onclick="checkout()"
+    style="padding:12px 25px;background:#ffcc00;border:0;cursor:pointer;">
+        Proceed to Checkout
+    </button>
+</section>
+
+<footer id="contact">
+    <h3>ShopEasy Online Store</h3>
+    <p>Contact: support@shopeasy.com</p>
+    <p>© 2026 ShopEasy. All rights reserved.</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+    let item = cart.find(p => p.name === name);
+
+    if(item) {
+        item.quantity++;
+    } else {
+        cart.push({name, price, quantity: 1});
+    }
+
+    updateCart();
+    alert(name + " added to cart!");
+}
+
+function updateCart() {
+    let count = 0;
+    let total = 0;
+
+    cart.forEach(item => {
+        count += item.quantity;
+        total += item.price * item.quantity;
+    });
+
+    document.getElementById("cart-count").innerText = count;
+    document.getElementById("total").innerText = total.toLocaleString("en-IN");
+
+    let cartHTML = "";
+
+    if(cart.length === 0) {
+        cartHTML = "Your cart is empty.";
+    } else {
+        cart.forEach((item, index) => {
+            cartHTML += `
+            <div class="cart-item">
+                ${item.name} - ₹${item.price.toLocaleString("en-IN")}
+                × ${item.quantity}
+                <button class="remove" onclick="removeItem(${index})">
+                    Remove
+                </button>
+            </div>`;
+        });
+    }
+
+    document.getElementById("cart-items").innerHTML = cartHTML;
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function showCart() {
+    document.getElementById("cart-section").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function searchProducts() {
+    let search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    document.querySelectorAll(".product").forEach(product => {
+        let name = product.innerText.toLowerCase();
+        product.style.display = name.includes(search) ? "block" : "none";
+    });
+}
+
+function checkout() {
+    if(cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Demo checkout! A real payment system is not connected yet.");
+}
+</script>
+
+</body>
+</html>
